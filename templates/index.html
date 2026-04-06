@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YouTube Downloader</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #042061;
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        input {
+            width: 60%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #22c55e;
+            color: white;
+            cursor: pointer;
+        }
+
+        .card {
+            margin-top: 30px;
+            padding: 20px;
+            background: #1e293b;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚀 YouTube Downloader</h1>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Paste YouTube link..." required>
+        <button type="submit">Fetch Video</button>
+    </form>
+
+    {% if video %}
+    <div class="card">
+        <h2>{{ video.title }}</h2>
+        <img src="{{ video.thumbnail }}">
+
+        <form action="/download" method="POST">
+            <input type="hidden" name="url" value="{{ url }}">
+
+            <button name="format" value="mp4">Download Video</button>
+            <button name="format" value="mp3">Download Audio</button>
+        </form>
+    </div>
+    {% endif %}
+
+</body>
+</html>
